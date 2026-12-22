@@ -123,7 +123,7 @@
   "url": "https://fynnect.com/#founders",
   "worksFor": { "@type": "Organization", "name": "FYNNECT", "url": "https://fynnect.com/" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Northumbria University" },
-  "knowsAbout": ["Mutual Funds", "Goal-Based Investing", "NRI Mutual Fund Investing"],
+  "knowsAbout": ["Mutual Funds", "Goal-Based Investing", "NRI Mutual Fund Investing", "Research Analysis"],
   "email": "deepak@fynnect.com",
   "sameAs": ["https://www.linkedin.com/company/fynnect/"]
 }
@@ -249,22 +249,6 @@ body {
 .enquiry__done strong { display: block; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; color: var(--gold-light); margin-bottom: 6px; }
 .enquiry__done p { color: rgba(246,243,238,0.6); font-size: 0.92rem; }
 @media (max-width: 560px) { .enquiry__grid { grid-template-columns: 1fr; } .enquiry input, .enquiry select { font-size: 16px; } }
-
-/* ─── Mobile Get Started bar ─── */
-.mobile-cta { display: none; }
-@media (max-width: 768px) {
-  .mobile-cta {
-    display: block; position: fixed; z-index: 90;
-    left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom));
-    padding: 15px 20px; border-radius: 100px; text-align: center; text-decoration: none;
-    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-    background: var(--gold); color: var(--ink);
-    box-shadow: 0 10px 30px rgba(12,11,9,0.35);
-    transform: translateY(160%); transition: transform 0.45s var(--ease);
-  }
-  .mobile-cta.show { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }
 
 /* ─── Accessibility ─── */
 .skip-link {
@@ -883,8 +867,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   gap: 18px;
   position: relative;
   overflow: hidden;
-  color: inherit;
-  text-decoration: none;
+  cursor: default;
   transition:
     background var(--dur-base) var(--ease),
     transform var(--dur-base) var(--ease),
@@ -925,14 +908,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   transition: color var(--dur-base) var(--ease);
   flex: 1;
 }
-.service-card__cta {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-  transition: color var(--dur-base) var(--ease);
-}
-.service-card:hover .service-card__cta { color: var(--gold-light); }
 
 /* ─────────────────────────────────────────
    HOW WE WORK
@@ -1552,7 +1527,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
       Around <em>Your Life.</em>
     </h1>
     <p class="hero__sub">
-      Mutual fund investing for resident Indians and NRIs, matched to your goals.
+      Investing around what matters — your goals, your milestones, your peace of mind.
     </p>
     <div class="hero__ctas">
       <a href="#consult" class="btn btn--gold">Get Started</a>
@@ -1619,6 +1594,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
             <div class="founder-card__divider-line"></div>
             <div class="founder-card__badges">
               <span class="founder-card__badge">NISM Series V-A Certified (Mutual Fund Distributors)</span>
+              <span class="founder-card__badge">NISM Series XV Certified (Research Analyst)</span>
               <span class="founder-card__badge">MSc International Finance &amp; Investments</span>
               <span class="founder-card__badge">Northumbria University, UK</span>
             </div>
@@ -1667,53 +1643,45 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 
     <div class="services__grid">
 
-      <a class="service-card reveal reveal-delay-1" href="#consult" data-goal="Start investing">
+      <div class="service-card reveal reveal-delay-1">
         <h3 class="service-card__title">Risk Profiling &amp; Fund Selection</h3>
         <p class="service-card__desc">Start with your goals and risk appetite, then pick funds that fit.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-2" href="#consult" data-goal="Start investing">
+      <div class="service-card reveal reveal-delay-2">
         <h3 class="service-card__title">Goal-Based Investing</h3>
         <p class="service-card__desc">SIPs and lumpsums tied to life's milestones.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-3" href="#consult" data-goal="Retirement">
+      <div class="service-card reveal reveal-delay-3">
         <h3 class="service-card__title">Retirement Investing</h3>
         <p class="service-card__desc">Build a retirement corpus steadily, then draw from it with care.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-4" href="#consult" data-goal="Review or consolidate my portfolio">
+      <div class="service-card reveal reveal-delay-4">
         <h3 class="service-card__title">Portfolio Reviews</h3>
         <p class="service-card__desc">Regular check-ins, with a clear reason for every change.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-1" href="#consult" data-goal="Tax filing">
+      <div class="service-card reveal reveal-delay-1">
         <h3 class="service-card__title">Tax Filing Support</h3>
         <p class="service-card__desc">ITR filing and capital gains, by a Chartered Accountant.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-2" href="#consult" data-goal="NRI investing">
+      <div class="service-card reveal reveal-delay-2">
         <h3 class="service-card__title">NRI Investing</h3>
         <p class="service-card__desc">Invest from abroad through your NRE or NRO account, with KYC and FATCA forms handled.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-3" href="#consult" data-goal="Children &amp; family goals">
+      <div class="service-card reveal reveal-delay-3">
         <h3 class="service-card__title">Children &amp; Family Goals</h3>
         <p class="service-card__desc">A dedicated bucket for every family goal.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
-      <a class="service-card reveal reveal-delay-4" href="#consult" data-goal="Review or consolidate my portfolio">
+      <div class="service-card reveal reveal-delay-4">
         <h3 class="service-card__title">Portfolio Consolidation</h3>
         <p class="service-card__desc">Scattered folios and forgotten SIPs, in one clear view.</p>
-        <span class="service-card__cta" aria-hidden="true">Ask about this →</span>
-      </a>
+      </div>
 
     </div>
   </div>
@@ -1905,10 +1873,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
             <option value="Tax filing">Tax filing</option>
           </select>
         </div>
-        <div class="enquiry__field enquiry__field--full">
-          <label for="enqTime">Best time to call <span>(optional)</span></label>
-          <input id="enqTime" name="call_time" type="text" maxlength="80" placeholder="e.g. weekday evenings, Dubai time"/>
-        </div>
       </div>
       <p class="enquiry__note">By submitting, you consent to FYNNECT contacting you by phone or email about this enquiry. We use your details only for that purpose. <a href="privacy.html">Privacy Policy</a></p>
       <button type="submit" class="btn btn--gold enquiry__submit">Request a Callback</button>
@@ -1948,14 +1912,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
       <div>
         <p class="footer__col-title">Services</p>
         <ul class="footer__col-links">
-          <li><a href="#consult" data-goal="Start investing">Risk Profiling</a></li>
-          <li><a href="#consult" data-goal="Start investing">Goal-Based Investing</a></li>
-          <li><a href="#consult" data-goal="Retirement">Retirement Investing</a></li>
-          <li><a href="#consult" data-goal="Review or consolidate my portfolio">Portfolio Reviews</a></li>
-          <li><a href="#consult" data-goal="Tax filing">Tax Filing Support</a></li>
-          <li><a href="#consult" data-goal="NRI investing">NRI Investing</a></li>
-          <li><a href="#consult" data-goal="Children &amp; family goals">Children &amp; Family Goals</a></li>
-          <li><a href="#consult" data-goal="Review or consolidate my portfolio">Portfolio Consolidation</a></li>
+          <li><a href="#services">Fund Selection</a></li>
+          <li><a href="#services">Goal-Based Investing</a></li>
+          <li><a href="#services">Retirement Investing</a></li>
+          <li><a href="#services">Portfolio Reviews</a></li>
+          <li><a href="#services">NRI Investing</a></li>
+          <li><a href="#services">Portfolio Consolidation</a></li>
+          <li><a href="#services">Tax Filing Support</a></li>
         </ul>
       </div>
 
@@ -1992,8 +1955,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   </div>
 </footer>
 
-
-<a href="#consult" class="mobile-cta" id="mobileCta" tabindex="-1" aria-hidden="true">Get Started</a>
 
 <script src="/assets/analytics.js" defer></script>
 <script>
@@ -2085,35 +2046,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 });
 
-/* ─── Service links pre-select the enquiry goal ─── */
-document.querySelectorAll('[data-goal]').forEach(a => {
-  a.addEventListener('click', () => {
-    const goal = document.getElementById('enqGoal');
-    if (goal) goal.value = a.dataset.goal;
-  });
-});
-
-/* ─── Mobile: Get Started bar after the hero, hidden once the form is near ─── */
-const mobileCta = document.getElementById('mobileCta');
-const consultEl = document.getElementById('consult');
-const heroEl = document.querySelector('.hero');
-if (mobileCta && consultEl && heroEl) {
-  let ctaTick = false;
-  const updateCta = () => {
-    ctaTick = false;
-    const show = window.innerWidth <= 768 && !menuOpen &&
-      heroEl.getBoundingClientRect().bottom < 0 &&
-      consultEl.getBoundingClientRect().top > window.innerHeight * 0.9;
-    mobileCta.classList.toggle('show', show);
-    mobileCta.tabIndex = show ? 0 : -1;
-    mobileCta.setAttribute('aria-hidden', show ? 'false' : 'true');
-  };
-  const queueCta = () => { if (!ctaTick) { ctaTick = true; requestAnimationFrame(updateCta); } };
-  window.addEventListener('scroll', queueCta, { passive: true });
-  window.addEventListener('resize', queueCta);
-  updateCta();
-}
-
 /* ─── Subtle cursor glow on hero (desktop only) ─── */
 const hero = document.querySelector('.hero');
 const glow = document.querySelector('.hero__glow');
@@ -2142,8 +2074,7 @@ if (enquiry) {
   const label = btn.textContent;
   const mailLink = d => 'mailto:deepak@fynnect.com?subject=' + encodeURIComponent('Enquiry from fynnect.com') +
     '&body=' + encodeURIComponent("Hi FYNNECT, I'd like a callback.\n\nName: " + d.name + '\nPhone: ' + d.phone +
-    (d.email ? '\nEmail: ' + d.email : '') + '\nLooking for: ' + d.goal +
-    (d.call_time ? '\nBest time to call: ' + d.call_time : ''));
+    (d.email ? '\nEmail: ' + d.email : '') + '\nLooking for: ' + d.goal);
   const showFieldError = (el, msg) => {
     const err = document.getElementById(el.getAttribute('aria-describedby'));
     if (msg) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg; err.hidden = false; }
@@ -2171,8 +2102,7 @@ if (enquiry) {
       return;
     }
     const d = { name: nameEl.value.trim(), phone: phone.value.trim(),
-                email: emailEl.value.trim(), goal: enquiry.elements.goal.value || 'Not specified',
-                call_time: enquiry.elements.call_time.value.trim() };
+                email: emailEl.value.trim(), goal: enquiry.elements.goal.value || 'Not specified' };
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
